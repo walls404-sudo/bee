@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Walls // Old Book</title>
+  <style>
+    :root {
+      --wood-dark: #3b2d1f;
+      --wood-mid: #5a432d;
+      --page-bg: #efe5ce;
+      --page-edge: #d8c8a6;
+      --ink: #221c15;
+      --muted: #6b5d49;
+      --accent: #7a2e22;
+      --key-bg: #f7f1e3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Courier New", Courier, monospace;
+      color: var(--ink);
+      background-color: var(--wood-dark);
+      background-image:
+        radial-gradient(circle at 25% 20%, rgba(255, 226, 175, 0.14), transparent 45%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.12) 0px,
+          rgba(0, 0, 0, 0.12) 3px,
+          transparent 3px,
+          transparent 14px
+        ),
+        linear-gradient(160deg, var(--wood-mid) 0%, var(--wood-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .book-wrapper {
+      width: 100%;
+      max-width: 520px;
+      background: linear-gradient(180deg, #f5edd9 0%, var(--page-bg) 75%, var(--page-edge) 100%);
+      border: 3px solid #2b2015;
+      border-radius: 6px 14px 14px 6px;
+      padding: 26px 22px 24px;
+      box-shadow:
+        -10px 0 0 #2b2015,
+        -14px 12px 30px rgba(0, 0, 0, 0.55),
+        inset 16px 0 24px rgba(92, 74, 48, 0.18);
+      position: relative;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      border-bottom: 1px dashed rgba(92, 74, 48, 0.45);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .quote-box {
+      background: rgba(255, 252, 244, 0.55);
+      border: 1px solid rgba(92, 74, 48, 0.35);
+      border-radius: 6px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: inset 0 2px 8px rgba(74, 58, 36, 0.12);
+    }
+
+    .quote-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .blank-slots {
+      display: inline-flex;
+      gap: 6px;
+      margin: 0 6px;
+      vertical-align: baseline;
+    }
+
+    .slot {
+      display: inline-block;
+      width: 24px;
+      height: 30px;
+      line-height: 28px;
+      border-bottom: 2.5px solid var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 21px;
+      font-weight: bold;
+      text-transform: lowercase;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .status-line {
+      text-align: center;
+      font-size: 12px;
+      min-height: 18px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .status-line.error {
+      color: #a3291c;
+      font-weight: bold;
+    }
+
+    .status-line.ok {
+      color: #285e3c;
+      font-weight: bold;
+    }
+
+    /* Vintage Typewriter Keyboard */
+    .keyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #2b241d;
+      padding: 12px 8px;
+      border-radius: 10px;
+      border: 2px solid #1a1510;
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .key {
+      min-width: 31px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #8c8270;
+      background: radial-gradient(circle at 35% 30%, #ffffff, var(--key-bg) 70%, #cfc3aa 100%);
+      color: #1c1813;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #14100c;
+      transition: transform 0.06s ease;
+    }
+
+    .key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #14100c;
+    }
+
+    .key-wide {
+      min-width: 68px;
+      border-radius: 18px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Torn paper scrap reveal */
+    .scrap-area {
+      display: none;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(92, 74, 48, 0.45);
+      text-align: center;
+      animation: slipOut 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .scrap-area.visible {
+      display: block;
+    }
+
+    @keyframes slipOut {
+      from {
+        opacity: 0;
+        transform: translateY(-14px) rotate(-4deg) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(-2deg) scale(1);
+      }
+    }
+
+    .scrap-caption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .torn-scrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 88px;
+      background: linear-gradient(145deg, #fbf7ec 0%, #e4d6b7 100%);
+      color: #1b1712;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 38px;
+      font-weight: bold;
+      box-shadow: 4px 8px 16px rgba(34, 24, 12, 0.35);
+      border: 1px solid rgba(92, 74, 48, 0.45);
+      clip-path: polygon(
+        4% 8%, 19% 2%, 37% 7%, 58% 1%, 79% 6%, 96% 3%,
+        93% 26%, 99% 49%, 94% 73%, 97% 94%,
+        76% 91%, 54% 98%, 31% 92%, 11% 97%, 3% 88%,
+        7% 64%, 1% 41%, 6% 21%
+      );
+      position: relative;
+    }
+
+    .torn-scrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 16px,
+        rgba(86, 108, 128, 0.16) 17px
+      );
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="book-wrapper">
+    <div class="page-header">
+      <span>404 WALLS // ARCHIVE</span>
+      <span>PAGE 114</span>
+    </div>
+
+    <section class="quote-box" aria-label="Missing word passage">
+      <p class="quote-text">
+        “Not by
+        <span class="blank-slots" id="slots">
+          <span class="slot"></span>
+          <span class="slot"></span>
+          <span class="slot"></span>
+          <span class="slot"></span>
+          <span class="slot"></span>
+        </span>
+        alone.”
+      </p>
+    </section>
+
+    <div class="status-line" id="status">Complete the missing word...</div>
+
+    <div class="keyboard" id="keyboard" aria-label="Typewriter keyboard">
+      <div class="kb-row">
+        <button type="button" class="key" data-char="q">Q</button>
+        <button type="button" class="key" data-char="w">W</button>
+        <button type="button" class="key" data-char="e">E</button>
+        <button type="button" class="key" data-char="r">R</button>
+        <button type="button" class="key" data-char="t">T</button>
+        <button type="button" class="key" data-char="y">Y</button>
+        <button type="button" class="key" data-char="u">U</button>
+        <button type="button" class="key" data-char="i">I</button>
+        <button type="button" class="key" data-char="o">O</button>
+        <button type="button" class="key" data-char="p">P</button>
+      </div>
+      <div class="kb-row">
+        <button type="button" class="key" data-char="a">A</button>
+        <button type="button" class="key" data-char="s">S</button>
+        <button type="button" class="key" data-char="d">D</button>
+        <button type="button" class="key" data-char="f">F</button>
+        <button type="button" class="key" data-char="g">G</button>
+        <button type="button" class="key" data-char="h">H</button>
+        <button type="button" class="key" data-char="j">J</button>
+        <button type="button" class="key" data-char="k">K</button>
+        <button type="button" class="key" data-char="l">L</button>
+      </div>
+      <div class="kb-row">
+        <button type="button" class="key" data-char="z">Z</button>
+        <button type="button" class="key" data-char="x">X</button>
+        <button type="button" class="key" data-char="c">C</button>
+        <button type="button" class="key" data-char="v">V</button>
+        <button type="button" class="key" data-char="b">B</button>
+        <button type="button" class="key" data-char="n">N</button>
+        <button type="button" class="key" data-char="m">M</button>
+        <button type="button" class="key key-wide" id="delBtn">DEL</button>
+      </div>
+    </div>
+
+    <section class="scrap-area" id="scrapArea" aria-label="Torn paper clue">
+      <p class="scrap-caption">A SMALL TORN SCRAP SLIPPED FROM THE BINDING:</p>
+      <div class="torn-scrap" id="scrapLetter">e</div>
+    </section>
+  </main>
+
+  <script>
+    const TARGET_WORD = "bread";
+    const REVEALED_LETTER = "e"; // غيّري هذا الحرف لأي حرف صغير تريدينه
+
+    let currentInput = "";
+    let solved = false;
+
+    const slots = document.querySelectorAll("#slots .slot");
+    const statusEl = document.getElementById("status");
+    const keyboard = document.getElementById("keyboard");
+    const delBtn = document.getElementById("delBtn");
+    const scrapArea = document.getElementById("scrapArea");
+    const scrapLetter = document.getElementById("scrapLetter");
+
+    scrapLetter.textContent = REVEALED_LETTER;
+
+    function renderSlots() {
+      slots.forEach((slot, idx) => {
+        slot.textContent = currentInput[idx] || "";
+      });
+    }
+
+    function verifyWord() {
+      if (currentInput === TARGET_WORD) {
+        solved = true;
+        statusEl.textContent = "A loose scrap falls out of the page.";
+        statusEl.className = "status ok";
+        scrapArea.classList.add("visible");
+      } else {
+        statusEl.textContent = "Wrong word. Look closer at the fridge.";
+        statusEl.className = "status error";
+        setTimeout(() => {
+          if (!solved) {
+            currentInput = "";
+            renderSlots();
+            statusEl.textContent = "Complete the missing word...";
+            statusEl.className = "status";
+          }
+        }, 1100);
+      }
+    }
+
+    function addLetter(ch) {
+      if (solved || currentInput.length >= TARGET_WORD.length) return;
+      currentInput += ch.toLowerCase();
+      renderSlots();
+      if (currentInput.length === TARGET_WORD.length) {
+        verifyWord();
+      }
+    }
+
+    function removeLetter() {
+      if (solved || currentInput.length === 0) return;
+      currentInput = currentInput.slice(0, -1);
+      renderSlots();
+      statusEl.textContent = "Complete the missing word...";
+      statusEl.className = "status";
+    }
+
+    keyboard.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-char]");
+      if (btn) addLetter(btn.dataset.char);
+    });
+
+    delBtn.addEventListener("click", removeLetter);
+
+    document.addEventListener("keydown", (e) => {
+      if (solved) return;
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        addLetter(e.key);
+      } else if (e.key === "Backspace") {
+        removeLetter();
+      }
+    });
+  </script>
+</body>
+</html>
